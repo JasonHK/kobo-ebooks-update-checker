@@ -1,18 +1,6 @@
 import { defineConfig } from "vite";
 import preact from "@preact/preset-vite";
-import monkey, { cdn } from "vite-plugin-monkey";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const preactVersion: string = require("preact/package.json").version;
-
-function preactCdn(exportVarName: string, pathname: string): ReturnType<typeof cdn.unpkg>
-{
-    return [
-        exportVarName,
-        () => `https://unpkg.com/preact@${preactVersion}/${pathname}`,
-    ];
-}
+import monkey, { npmCdn } from "vite-plugin-monkey";
 
 export default defineConfig(
     {
@@ -41,22 +29,16 @@ export default defineConfig(
                             "https://www.kobo.com/*/*/library/archive?*",
                         ],
                         "run-at": "document-end",
-                        "grant": [
-                            "GM.setClipboard",
-                        ],
                         "updateURL": "https://github.com/JasonHK/kobo-ebooks-update-checker/releases/latest/download/kobo-ebooks-update-checker.meta.js",
                         "downloadURL": "https://github.com/JasonHK/kobo-ebooks-update-checker/releases/latest/download/kobo-ebooks-update-checker.user.js",
                     },
-                    build: {
-                        metaFileName: true,
-                        externalGlobals: {
-                            "clsx": cdn.unpkg("clsx", "dist/clsx.min.js"),
-                            "preact": cdn.unpkg("preact", "dist/preact.min.umd.js"),
-                            "preact/hooks": preactCdn("preactHooks", "hooks/dist/hooks.umd.js"),
-                            // "preact/hooks": cdn.unpkg("preactHooks", "hooks/dist/hooks.umd.js"),
-                            "preact-render-to-string": cdn.unpkg("preactRenderToString", "dist/index.umd.js"),
-                            "typesafe-i18n": cdn.unpkg("typesafeI18n", "dist/i18n.all.min.js"),
-                        },
+                    metaFile: true,
+                    externalGlobals: {
+                        "clsx": npmCdn.unpkg({ name: "clsx", path: "dist/clsx.min.js" }),
+                        "preact": npmCdn.unpkg({ name: "preact", path: "dist/preact.min.umd.js" }),
+                        "preact/hooks": npmCdn.unpkg({ name: "preactHooks", path: "hooks/dist/hooks.umd.js" }),
+                        "preact-render-to-string": npmCdn.unpkg({ name: "preactRenderToString", path: "dist/index.umd.js" }),
+                        "typesafe-i18n": npmCdn.unpkg({ name: "typesafeI18n", path: "dist/i18n.all.min.js" }),
                     },
                 }),
         ],

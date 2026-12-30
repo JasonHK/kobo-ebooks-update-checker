@@ -26,7 +26,7 @@ export function exportReport(options: ExportReportOptions): void
             onerror: async ({ error, details }) =>
             {
                 const tab = await GM.openInTab(reportUrl, { active: true });
-                tab.onclose = () => URL.revokeObjectURL(reportUrl);
+                if (tab) { tab.onclose = () => URL.revokeObjectURL(reportUrl); }
 
                 const id = openModal(
                     {
