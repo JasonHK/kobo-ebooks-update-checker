@@ -163,7 +163,7 @@ Userscripts run in your browser and can use the permissions granted by your user
 
 Saving a report uses `GM.download`. If the download fails, `GM.openInTab` opens the report in a new tab. This flow starts only when you click the <kbd><samp>Save Report</samp></kbd> button. The script also loads dependencies from [unpkg.com](https://unpkg.com/).
 
-The script fetches library pages from Kobo using your existing session and product pages without session credentials. Reports are generated locally and are not sent to this project.
+The script fetches library and product pages from Kobo using your existing session. Reports are generated locally and are not sent to this project.
 
 See [SECURITY.md](SECURITY.md) for the security policy and vulnerability-reporting process.
 
