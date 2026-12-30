@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/JasonHK/kobo-ebooks-update-checker/compare/v2.1.0...v2.1.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **core:** Cloudflare challenges affecting update checking (fixes [#24](https://github.com/JasonHK/kobo-ebooks-update-checker/issues/24)) ([#26](https://github.com/JasonHK/kobo-ebooks-update-checker/issues/26)) ([8d4b311](https://github.com/JasonHK/kobo-ebooks-update-checker/commit/8d4b311d85805bf1c579640219557af7100068e9))
+
 ## [2.1.0](https://github.com/JasonHK/kobo-ebooks-update-checker/compare/v2.0.2...v2.1.0) (2026-10-10)
 
 
