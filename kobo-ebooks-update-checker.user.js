@@ -2,7 +2,7 @@
 // @name               Kobo e-Books Update Checker
 // @name:zh-TW         Kobo 電子書更新檢查器
 // @namespace          https://jasonhk.dev/
-// @version            2.1.0
+// @version            2.1.1
 // @author             Jason Kwok
 // @description        Checks if updates were available for the e-books you own.
 // @description:zh-TW  檢查你購買的電子書是否有更新檔提供。
@@ -23,70 +23,43 @@
 // @require            https://unpkg.com/clsx@2.1.1/dist/clsx.min.js
 // @require            https://unpkg.com/preact@10.29.8/dist/preact.min.umd.js
 // @require            https://unpkg.com/preact@10.29.8/hooks/dist/hooks.umd.js
-// @require            https://unpkg.com/preact-render-to-string@6.7.0/dist/index.umd.js
+// @require            https://unpkg.com/preact-render-to-string@6.8.4/dist/index.umd.js
 // @require            https://unpkg.com/typesafe-i18n@5.27.1/dist/i18n.all.min.js
 // @grant              GM.download
 // @grant              GM.openInTab
-// @grant              GM.setClipboard
 // @grant              GM_addStyle
 // @run-at             document-end
 // ==/UserScript==
 
-(function(preact, typesafe_i18n, preact_hooks, clsx, preact_render_to_string) {
+(function(_rt, preact, typesafe_i18n, preact_hooks, clsx1, preact_render_to_string) {
 	"use strict";
-	var __create = Object.create;
-	var __defProp$1 = Object.defineProperty;
-	var __getOwnPropDesc$1 = Object.getOwnPropertyDescriptor;
-	var __getOwnPropNames$1 = Object.getOwnPropertyNames;
-	var __getProtoOf = Object.getPrototypeOf;
-	var __hasOwnProp$1 = Object.prototype.hasOwnProperty;
-	var __copyProps$1 = (to, from, except, desc) => {
-		if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames$1(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
-			if (!__hasOwnProp$1.call(to, key) && key !== except) __defProp$1(to, key, {
-				get: ((k) => from[k]).bind(null, key),
-				enumerable: !(desc = __getOwnPropDesc$1(from, key)) || desc.enumerable
-			});
-		}
-		return to;
-	};
-	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps$1(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp$1.call(mod, "default") ? __defProp$1(target, "default", {
-		value: mod,
-		enumerable: true
-	}) : target, mod));
-	preact_hooks = __toESM(preact_hooks);
-	clsx = __toESM(clsx);
-	var s = new Set();
-	var _css = async (t) => {
-		if (s.has(t)) return;
-		s.add(t);
-		((c) => {
-			if (typeof GM_addStyle === "function") GM_addStyle(c);
-			else (document.head || document.documentElement).appendChild(document.createElement("style")).append(c);
-		})(t);
-	};
-	_css(" .item-status:has(._outdated_kltd7_1){background:oklch(74.984% .14871 21.212)}.item-status:has(._skipped_kltd7_5){background:oklch(77.311% .00009 271.152)}.item-status:has(._failed_kltd7_9){background:oklch(79.622% .17071 71.703)}.item-status:has(:is(._skipped_kltd7_5,._failed_kltd7_9)) a{text-decoration-line:underline;cursor:help!important}._progress_by2as_1{text-indent:100%;background:#f1f6fa;border-radius:10px;width:200px;height:10px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ccd6dd}._progress_by2as_1:after{border-radius:inherit;width:var(--progress,0);content:\"\";background-color:currentColor;height:100%;position:absolute;top:0;left:0}._progress_by2as_1._indeterminate_by2as_21:after{--progress:20%;transition:none;animation:1s linear infinite alternate _indeterminate_by2as_21}._progress_by2as_1._no-transition_by2as_26:after{transition:none}@keyframes _indeterminate_by2as_21{0%{transform:translate(0%)}to{transform:translate(400%)}}._step_16esp_1{text-align:center;width:400px}@media (width<=568px){._step_16esp_1{width:100%}}._step_16esp_1 h3{margin:6px 0;font-size:1.4rem}._step_16esp_1 p{font-size:1.3rem}._message_16esp_18{text-align:start;width:100%}._details_16esp_23{border-top:1px solid #000;width:100%}._details_16esp_23:last-of-type{border-bottom:1px solid #000}._details_16esp_23 summary{cursor:pointer;width:100%;padding:.5rem 0;position:relative}._details_16esp_23 summary:after{content:\"\";background:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2018%2030'%3e%3cpath%20d='m.9%2015%2014.8%2014.3%201.4-1.4L3.8%2015%2017.1%202.1%2015.7.7'/%3e%3c/svg%3e\") 50%/contain no-repeat;width:1lh;height:1lh;transition:all .2s linear;position:absolute;right:0;transform:scale(.6)}._details_16esp_23[open] summary:after{transform:scale(.6)rotate(-90deg)}._details_16esp_23 ul{padding:.75rem 0 1rem 3rem;font-size:1.35rem;list-style:outside}.secondary-controls{flex-wrap:wrap}@media (width<=568px){.secondary-controls{margin-right:18px}}._container_1p8xn_10{text-align:right;align-items:center;display:flex}@media (width<=568px){._container_1p8xn_10{text-align:left;flex-direction:column;width:100%;margin-bottom:1.5rem;display:flex}}._controls_1p8xn_25{width:auto;min-width:13rem;margin-right:1rem}@media (width<=568px){._controls_1p8xn_25{white-space:break-spaces;width:100%;margin-right:0}}@media (width>=569px){._controls_1p8xn_25 ul{gap:.5ch;display:flex}}@media (width<=568px){._controls_1p8xn_25 ul li:not(:first-child){margin-top:18px}}._controls_1p8xn_25 ul li button{color:#000;text-align:left;text-overflow:ellipsis;white-space:nowrap;white-space:nowrap;background-color:#eee;border-radius:20px;width:auto;min-width:0;max-width:100%;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:1.6rem;font-weight:400;transition:background-color .3s ease-in-out,color .15s ease-in-out;position:relative;overflow:hidden}._controls_1p8xn_25 ul li button:before{content:\"\";opacity:0;background-color:#0000001a;border-radius:80px;width:calc(100% - 30px);height:60px;position:absolute;top:calc(50% - 30px);transform:scale(0)}._controls_1p8xn_25 ul li button:disabled{background-color:\"#dcdcdc\";color:#0000006b;pointer-events:none}._controls_1p8xn_25 ul li button:hover{background-color:#0000000a}._controls_1p8xn_25 ul li button:focus:before{opacity:1;transform:scale(1)}._controls_1p8xn_25 ul li button:active{color:#fff;background-color:#000}@media (width<=568px){._controls_1p8xn_25 ul li button{text-align:center;width:100%;margin-left:0!important;margin-right:0!important}._controls_1p8xn_25 ul li button:not(:first-child){margin-top:8px}}._action_1lh30_1:disabled{color:oklch(60% .00005 271.152)!important;background-color:#0000!important}:root{--update-checker--primary-color:#bf0000;--update-checker--secondary-color:#595959}html:has(._dialog_1cuj5_6[open]){overflow:clip}._dialog_1cuj5_6{box-sizing:border-box;scrollbar-width:thin;overscroll-behavior:contain;color:#595959;border:none;flex-direction:column;align-items:center;padding:5rem 2rem 2rem;font-family:Georgia,Times,times,serif;font-size:1.4rem;line-height:1.8rem;display:flex}._dialog_1cuj5_6::backdrop{overscroll-behavior:contain;background-color:#000000a6;overflow:hidden}@media (width<=568px){._dialog_1cuj5_6{width:auto;max-width:43rem}}._dialog_1cuj5_6 ._close_1cuj5_35{background-image:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3e%3cpath%20fill='%23010101'%20d='M25.4%2024%2048%2046.6l-.7.7-.7.7L24%2025.4%201.4%2048l-.7-.7-.7-.7L22.6%2024%200%201.4.7.7l.7-.7L24%2022.6%2046.6%200l.7.7.7.7'/%3e%3c/svg%3e\");background-position:50%;background-repeat:no-repeat;background-size:1.5rem 1.5rem;border:0;width:3.5rem;height:3.5rem;min-height:35px;margin:16px;padding:0 15px;transition:background-color .2s,color .2s;display:inline-block;position:absolute;top:0;right:0}._dialog_1cuj5_6 ._close_1cuj5_35:is(:hover,:focus,:active){background-image:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3e%3cpath%20d='M25.4%2024%2048%2046.6l-.7.7-.7.7L24%2025.4%201.4%2048l-.7-.7-.7-.7L22.6%2024%200%201.4.7.7l.7-.7L24%2022.6%2046.6%200l.7.7.7.7'%20style='fill:%23fff'/%3e%3c/svg%3e\");background-color:var(--update-checker--secondary-color)}._dialog_1cuj5_6 header h2{color:#0d0d0d;text-align:center;margin:0 0 2rem;padding:0;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:2.2rem;font-style:normal;line-height:2.2rem}@media (width<=568px){._dialog_1cuj5_6 header h2{margin-bottom:1.5rem;font-size:1.6rem;line-height:1.6rem}}._dialog_1cuj5_6 footer{flex-direction:row-reverse;justify-content:center;gap:1rem;width:auto;margin:3rem auto 0;display:flex}@media (width<=568px){._dialog_1cuj5_6 footer{flex-direction:column;gap:1.5rem;width:100%}}._dialog_1cuj5_6 footer button{border-style:solid;border-width:3px;border-color:var(--update-checker--secondary-color);box-sizing:border-box;color:#fff;background:#000;background-color:var(--update-checker--secondary-color);text-align:center;cursor:pointer;border-radius:0;outline:0;min-width:70px;min-height:35px;padding:0 15px;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:1.4rem;font-style:normal;font-weight:700;transition:background-color .2s,color .2s;display:inline-block}._dialog_1cuj5_6 footer button:is(:hover,:focus,:active){color:var(--update-checker--secondary-color);background-color:#fff}._dialog_1cuj5_6 footer button.primary{border-color:var(--update-checker--primary-color);color:#fff;background-color:var(--update-checker--primary-color);padding:0 15px}._dialog_1cuj5_6 footer button.primary:is(:hover,:focus,:active){color:var(--update-checker--primary-color);background-color:#fff}\n/*$vite$:1*/ ");
+	preact_hooks = _rt.esm(preact_hooks);
+	clsx1 = _rt.esm(clsx1);
+	_rt.css(" .item-status:has(._outdated_kltd7_1){background:oklch(74.984% .14871 21.212)}.item-status:has(._skipped_kltd7_5){background:oklch(77.311% .00009 271.152)}.item-status:has(._failed_kltd7_9){background:oklch(79.622% .17071 71.703)}.item-status:has(:is(._skipped_kltd7_5,._failed_kltd7_9)) a{text-decoration-line:underline;cursor:help!important}._progress_by2as_1{text-indent:100%;background:#f1f6fa;border-radius:10px;width:200px;height:10px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ccd6dd}._progress_by2as_1:after{border-radius:inherit;width:var(--progress,0);content:\"\";background-color:currentColor;height:100%;position:absolute;top:0;left:0}._progress_by2as_1._indeterminate_by2as_21:after{--progress:20%;transition:none;animation:1s linear infinite alternate _indeterminate_by2as_21}._progress_by2as_1._no-transition_by2as_26:after{transition:none}@keyframes _indeterminate_by2as_21{0%{transform:translate(0%)}to{transform:translate(400%)}}._step_16esp_1{text-align:center;width:400px}@media (width<=568px){._step_16esp_1{width:100%}}._step_16esp_1 h3{margin:6px 0;font-size:1.4rem}._step_16esp_1 p{font-size:1.3rem}._message_16esp_18{text-align:start;width:100%}._details_16esp_23{border-top:1px solid #000;width:100%}._details_16esp_23:last-of-type{border-bottom:1px solid #000}._details_16esp_23 summary{cursor:pointer;width:100%;padding:.5rem 0;position:relative}._details_16esp_23 summary:after{content:\"\";background:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2018%2030'%3e%3cpath%20d='m.9%2015%2014.8%2014.3%201.4-1.4L3.8%2015%2017.1%202.1%2015.7.7'/%3e%3c/svg%3e\") 50%/contain no-repeat;width:1lh;height:1lh;transition:all .2s linear;position:absolute;right:0;transform:scale(.6)}._details_16esp_23[open] summary:after{transform:scale(.6)rotate(-90deg)}._details_16esp_23 ul{padding:.75rem 0 1rem 3rem;font-size:1.35rem;list-style:outside}.secondary-controls{flex-wrap:wrap}@media (width<=568px){.secondary-controls{margin-right:18px}}._container_1p8xn_10{text-align:right;align-items:center;display:flex}@media (width<=568px){._container_1p8xn_10{text-align:left;flex-direction:column;width:100%;margin-bottom:1.5rem;display:flex}}._controls_1p8xn_25{width:auto;min-width:13rem;margin-right:1rem}@media (width<=568px){._controls_1p8xn_25{white-space:break-spaces;width:100%;margin-right:0}}@media (width>=569px){._controls_1p8xn_25 ul{gap:.5ch;display:flex}}@media (width<=568px){._controls_1p8xn_25 ul li:not(:first-child){margin-top:18px}}._controls_1p8xn_25 ul li button{color:#000;text-align:left;text-overflow:ellipsis;white-space:nowrap;white-space:nowrap;background-color:#eee;border-radius:20px;width:auto;min-width:0;max-width:100%;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:1.6rem;font-weight:400;transition:background-color .3s ease-in-out,color .15s ease-in-out;position:relative;overflow:hidden}._controls_1p8xn_25 ul li button:before{content:\"\";opacity:0;background-color:#0000001a;border-radius:80px;width:calc(100% - 30px);height:60px;position:absolute;top:calc(50% - 30px);transform:scale(0)}._controls_1p8xn_25 ul li button:disabled{background-color:\"#dcdcdc\";color:#0000006b;pointer-events:none}._controls_1p8xn_25 ul li button:hover{background-color:#0000000a}._controls_1p8xn_25 ul li button:focus:before{opacity:1;transform:scale(1)}._controls_1p8xn_25 ul li button:active{color:#fff;background-color:#000}@media (width<=568px){._controls_1p8xn_25 ul li button{text-align:center;width:100%;margin-left:0!important;margin-right:0!important}._controls_1p8xn_25 ul li button:not(:first-child){margin-top:8px}}._action_1lh30_1:disabled{color:oklch(60% .00005 271.152)!important;background-color:#0000!important}:root{--update-checker--primary-color:#bf0000;--update-checker--secondary-color:#595959}html:has(._dialog_1cuj5_6[open]){overflow:clip}._dialog_1cuj5_6{box-sizing:border-box;scrollbar-width:thin;overscroll-behavior:contain;color:#595959;border:none;flex-direction:column;align-items:center;padding:5rem 2rem 2rem;font-family:Georgia,Times,times,serif;font-size:1.4rem;line-height:1.8rem;display:flex}._dialog_1cuj5_6::backdrop{overscroll-behavior:contain;background-color:#000000a6;overflow:hidden}@media (width<=568px){._dialog_1cuj5_6{width:auto;max-width:43rem}}._dialog_1cuj5_6 ._close_1cuj5_35{background-image:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3e%3cpath%20fill='%23010101'%20d='M25.4%2024%2048%2046.6l-.7.7-.7.7L24%2025.4%201.4%2048l-.7-.7-.7-.7L22.6%2024%200%201.4.7.7l.7-.7L24%2022.6%2046.6%200l.7.7.7.7'/%3e%3c/svg%3e\");background-position:50%;background-repeat:no-repeat;background-size:1.5rem 1.5rem;border:0;width:3.5rem;height:3.5rem;min-height:35px;margin:16px;padding:0 15px;transition:background-color .2s,color .2s;display:inline-block;position:absolute;top:0;right:0}._dialog_1cuj5_6 ._close_1cuj5_35:is(:hover,:focus,:active){background-image:url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3e%3cpath%20d='M25.4%2024%2048%2046.6l-.7.7-.7.7L24%2025.4%201.4%2048l-.7-.7-.7-.7L22.6%2024%200%201.4.7.7l.7-.7L24%2022.6%2046.6%200l.7.7.7.7'%20style='fill:%23fff'/%3e%3c/svg%3e\");background-color:var(--update-checker--secondary-color)}._dialog_1cuj5_6 header h2{color:#0d0d0d;text-align:center;margin:0 0 2rem;padding:0;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:2.2rem;font-style:normal;line-height:2.2rem}@media (width<=568px){._dialog_1cuj5_6 header h2{margin-bottom:1.5rem;font-size:1.6rem;line-height:1.6rem}}._dialog_1cuj5_6 footer{flex-direction:row-reverse;justify-content:center;gap:1rem;width:auto;margin:3rem auto 0;display:flex}@media (width<=568px){._dialog_1cuj5_6 footer{flex-direction:column;gap:1.5rem;width:100%}}._dialog_1cuj5_6 footer button{border-style:solid;border-width:3px;border-color:var(--update-checker--secondary-color);box-sizing:border-box;color:#fff;background:#000;background-color:var(--update-checker--secondary-color);text-align:center;cursor:pointer;border-radius:0;outline:0;min-width:70px;min-height:35px;padding:0 15px;font-family:Rakuten Sans UI,Trebuchet MS,Trebuchet,Arial,Helvetica,sans-serif;font-size:1.4rem;font-style:normal;font-weight:700;transition:background-color .2s,color .2s;display:inline-block}._dialog_1cuj5_6 footer button:is(:hover,:focus,:active){color:var(--update-checker--secondary-color);background-color:#fff}._dialog_1cuj5_6 footer button.primary{border-color:var(--update-checker--primary-color);color:#fff;background-color:var(--update-checker--primary-color);padding:0 15px}._dialog_1cuj5_6 footer button.primary:is(:hover,:focus,:active){color:var(--update-checker--primary-color);background-color:#fff}\n/*$vite$:1*/ ");
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) __defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
-		if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-		return target;
+		if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
-		if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
-			if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-				get: ((k) => from[k]).bind(null, key),
-				enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-			});
+		if (from && typeof from === "object" || typeof from === "function") {
+			for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
+				__defProp(to, key, {
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
+				});
+			}
 		}
+		;
 		return to;
 	};
 	var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
@@ -107,9 +80,9 @@
 			let t = l(o, i);
 			if (t) return t;
 		}
+		;
 		return e;
-	};
-	var l = (e, o) => {
+	}, l = (e, o) => {
 		let i = n$1(o().map((r) => r.toLowerCase()).flatMap((r) => [r, r.split("-")[0]])), t = e.map((r) => r.toLowerCase());
 		return i.map((r) => {
 			let c = t.findIndex((x) => x === r);
@@ -122,7 +95,7 @@
 	var locales = ["en-US", "zh-TW"];
 	var loadedLocales = {};
 	var loadedFormatters = {};
-	var i18nObject$1 = (locale) => (0, typesafe_i18n.i18nObject)(locale, loadedLocales[locale], loadedFormatters[locale]);
+	var i18nObject = (locale) => (0, typesafe_i18n.i18nObject)(locale, loadedLocales[locale], loadedFormatters[locale]);
 	var detectLocale = (...detectors) => Nr(baseLocale, locales, ...detectors);
 	var o$1 = (t, r = {}) => {
 		let e = new Intl.DateTimeFormat(t, r);
@@ -319,7 +292,7 @@
 	var loadFormatters = (locale) => void (loadedFormatters[locale] = initFormatters(locale));
 	var locale = detectLocale(ye);
 	loadLocale(locale);
-	var LL = i18nObject$1(locale);
+	var LL = i18nObject(locale);
 	var compat_module_exports = __exportAll({
 		Children: () => L,
 		Component: () => preact.Component,
@@ -355,8 +328,8 @@
 		useSyncExternalStore: () => C,
 		useTransition: () => k,
 		version: () => cn
-	});
-	__reExport(compat_module_exports, preact_hooks);
+	}, 2);
+	__reExport(compat_module_exports, (0, preact_hooks));
 	function g(n, t) {
 		for (var e in t) n[e] = t[e];
 		return n;
@@ -389,6 +362,7 @@
 		} catch (n) {
 			return !0;
 		}
+		;
 		var t, e;
 	}
 	function x(n) {
@@ -431,8 +405,7 @@
 	}
 	var F = function(n, t) {
 		return null == n ? null : (0, preact.toChildArray)((0, preact.toChildArray)(n).map(t));
-	};
-	var L = {
+	}, L = {
 		map: F,
 		forEach: F,
 		count: function(n) {
@@ -444,12 +417,12 @@
 			return t[0];
 		},
 		toArray: preact.toChildArray
-	};
-	var O = preact.options.__e;
+	}, O = preact.options.__e;
 	preact.options.__e = function(n, t, e, r) {
 		if (n.then) {
 			for (var u, o = t; o = o.__;) if ((u = o.__c) && u.__c) return t.__e ?? (t.__e = e.__e, t.__k = e.__k || []), u.__c(n, t);
 		}
+		;
 		O(n, t, e, r);
 	};
 	var U = preact.options.unmount;
@@ -506,6 +479,7 @@
 					var n = r.state.__a;
 					r.__v.__k[0] = W(n, n.__c.__P, n.__c.__O);
 				}
+				;
 				var t;
 				for (r.setState({ __a: r.__b = null }); t = r.o.pop();) t.__P = l, t.forceUpdate();
 			}
@@ -519,10 +493,12 @@
 				var r = document.createElement("div"), o = this.__v.__k[0].__c;
 				this.__v.__k[0] = V(this.__b, r, o.__O = o.__P);
 			}
+			;
 			this.__b = null;
 		}
-		var i = e.__a && (0, preact.createElement)(preact.Fragment, null, n.fallback);
-		return i && (i.__u &= -33), [(0, preact.createElement)(preact.Fragment, null, e.__a ? null : n.children), i];
+		;
+		var i = e.__a && (0, preact.createElement)((0, preact.Fragment), null, n.fallback);
+		return i && (i.__u &= -33), [(0, preact.createElement)((0, preact.Fragment), null, e.__a ? null : n.children), i];
 	};
 	var H = function(n, t, e) {
 		if (++e[1] === e[0] && n.l.delete(t), n.props.revealOrder && ("t" !== n.props.revealOrder[0] || !n.l.size)) for (e = n.i; e;) {
@@ -559,6 +535,7 @@
 				}
 			};
 		}
+		;
 		(0, preact.render)((0, preact.createElement)(Z, { context: e.context }, n.__v), e.v);
 	}
 	function $(n, e) {
@@ -592,12 +569,7 @@
 			H(n, e, t);
 		});
 	};
-	var q = "undefined" != typeof Symbol && Symbol.for && Symbol.for("react.element") || 60103;
-	var G = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/;
-	var J = /^on(Ani|Tra|Tou|BeforeInp|Compo)/;
-	var K = /[A-Z0-9]/g;
-	var Q = "undefined" != typeof document;
-	var X = function(n) {
+	var q = "undefined" != typeof Symbol && Symbol.for && Symbol.for("react.element") || 60103, G = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/, J = /^on(Ani|Tra|Tou|BeforeInp|Compo)/, K = /[A-Z0-9]/g, Q = "undefined" != typeof document, X = function(n) {
 		return ("undefined" != typeof Symbol && "symbol" == typeof Symbol() ? /fil|che|rad/ : /fil|che|ra/).test(n);
 	};
 	function nn(n, t, e) {
@@ -633,14 +605,12 @@
 			return this.defaultPrevented;
 		}, n.nativeEvent = n;
 	};
-	var rn;
-	var un = {
+	var rn, un = {
 		configurable: !0,
 		get: function() {
 			return this.class;
 		}
-	};
-	var on = preact.options.vnode;
+	}, on = preact.options.vnode;
 	preact.options.vnode = function(n) {
 		"string" == typeof n.type && function(n) {
 			var t = n.props, e = n.type, u = {}, o = -1 == e.indexOf("-");
@@ -651,6 +621,7 @@
 					"defaultValue" === i && "value" in t && null == t.value ? i = "value" : "download" === i && !0 === l ? l = "" : "translate" === f && "no" === l ? l = !1 : "o" === f[0] && "n" === f[1] ? "ondoubleclick" === f ? i = "ondblclick" : "onchange" !== f || "input" !== e && "textarea" !== e || X(t.type) ? "onfocus" === f ? i = "onfocusin" : "onblur" === f ? i = "onfocusout" : J.test(i) && (i = f) : f = i = "oninput" : o && G.test(i) ? i = i.replace(K, "-$&").toLowerCase() : null === l && (l = void 0), "oninput" === f && u[i = f] && (i = "oninputCapture"), u[i] = l;
 				}
 			}
+			;
 			"select" == e && (u.multiple && Array.isArray(u.value) && (u.value = (0, preact.toChildArray)(t.children).forEach(function(n) {
 				n.props.selected = -1 != u.value.indexOf(n.props.value);
 			})), null != u.defaultValue && (u.value = (0, preact.toChildArray)(t.children).forEach(function(n) {
@@ -687,8 +658,7 @@
 		useState: preact_hooks.useState,
 		useSyncExternalStore: C,
 		useTransition: k
-	} } };
-	var cn = "18.3.1";
+	} } }, cn = "18.3.1";
 	function sn(n) {
 		return preact.createElement.bind(null, n);
 	}
@@ -712,8 +682,7 @@
 	}
 	var _n = function(n, t) {
 		return n(t);
-	};
-	var bn = function(n, t) {
+	}, bn = function(n, t) {
 		var r, u = preact.options.debounceRendering;
 		preact.options.debounceRendering = function(n) {
 			r = n;
@@ -724,9 +693,7 @@
 		} finally {
 			preact.options.debounceRendering = u;
 		}
-	};
-	var Sn = hn;
-	var gn = {
+	}, Sn = hn, gn = {
 		useState: preact_hooks.useState,
 		useId: preact_hooks.useId,
 		useReducer: preact_hooks.useReducer,
@@ -839,6 +806,7 @@
 				this._value = getter();
 				this._getter = void 0;
 			}
+			;
 			return this._value;
 		}
 	};
@@ -870,6 +838,7 @@
 			if (params?.error !== void 0) throw new Error("Cannot specify both `message` and `error` params");
 			params.error = params.message;
 		}
+		;
 		delete params.message;
 		if (typeof params.error === "string") return {
 			...params,
@@ -914,6 +883,7 @@
 			if (traits.has("$ZodCheck")) (_a = iss).schema ?? (_a.schema = iss.inst);
 			else iss.schema = iss.inst;
 		}
+		;
 		const schemaError = iss.schema !== iss.inst ? iss.schema?._zod.def?.error : void 0;
 		const message = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(schemaError?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config.customError?.(iss)) ?? unwrapMessage(config.localeError?.(iss)) ?? "Invalid input";
 		const full = {};
@@ -921,6 +891,7 @@
 			if (k === "inst" || k === "schema" || k === "continue" || k === "input" || k === "__proto__") continue;
 			full[k] = iss[k];
 		}
+		;
 		full.path ?? (full.path = []);
 		full.message = message;
 		if (ctx?.reportInput) full.input = iss.input;
@@ -977,6 +948,7 @@
 			installing = void 0;
 			return;
 		}
+		;
 		installing = inst._zod;
 		Object.defineProperty(proto, key, {
 			configurable: true,
@@ -1053,6 +1025,7 @@
 					_E = null;
 					return new Definition();
 				}
+				;
 				try {
 					return new Definition();
 				} finally {
@@ -1060,16 +1033,16 @@
 				}
 			}
 		}
+		;
 		return new Definition();
 	}
 	function $constructor(name, initializer, proto, params) {
-		const zodProto = {};
 		function Internals(def) {
 			this.def = def;
 			this.constr = _;
 			this.traits = new Set();
 		}
-		Internals.prototype = zodProto;
+		Internals.prototype = {};
 		const protoMembers = proto;
 		const initialized = protoMembers && new WeakSet();
 		function init(inst, def) {
@@ -1094,6 +1067,7 @@
 					members(target, protoMembers);
 				}
 			}
+			;
 			const proto = _.prototype;
 			for (const k in proto) {
 				if (!Object.prototype.hasOwnProperty.call(proto, k)) continue;
@@ -1111,6 +1085,7 @@
 				for (const fn of deferred) fn();
 				inst._zod.deferred = void 0;
 			}
+			;
 			const pp = globalThis.__zod_globalConfig?.postProcessor;
 			if (pp) pp(inst);
 			return inst;
@@ -1196,6 +1171,7 @@
 			});
 			else obj[key] = make();
 		}
+		;
 		return obj[key];
 	}
 	function flattenError(error, mapper = (issue) => issue.message) {
@@ -1228,6 +1204,7 @@
 							i++;
 							continue;
 						}
+						;
 						if (!Object.prototype.hasOwnProperty.call(curr, el)) Object.defineProperty(curr, el, {
 							value: { _errors: [] },
 							enumerable: true,
@@ -1261,6 +1238,7 @@
 				captureStackTrace(e, _params?.callee ?? fn);
 				throw e;
 			}
+			;
 			return result.value;
 		};
 		return fn;
@@ -1282,6 +1260,7 @@
 				captureStackTrace(e, params?.callee ?? fn);
 				throw e;
 			}
+			;
 			return result.value;
 		};
 		return fn;
@@ -1313,6 +1292,7 @@
 					issues = void 0;
 					ctx = void 0;
 				}
+				;
 				return error;
 			},
 			set error(e) {
@@ -1370,7 +1350,7 @@
 	var version = {
 		major: 4,
 		minor: 6,
-		patch: 5
+		patch: 7
 	};
 	var $ZodType = $constructor("$ZodType", (inst, def) => {
 		var _a;
@@ -1411,6 +1391,7 @@
 						if (!isAborted) isAborted = aborted(payload, currLen);
 					}
 				}
+				;
 				if (asyncResult) return asyncResult.then(() => {
 					return payload;
 				});
@@ -1421,11 +1402,13 @@
 					canary.aborted = true;
 					return canary;
 				}
+				;
 				const checkResult = runChecks(payload, checks, ctx);
 				if (checkResult instanceof Promise) {
 					if (ctx.async === false) throw new $ZodAsyncError();
 					return checkResult.then((checkResult) => inst._zod.parse(checkResult, ctx));
 				}
+				;
 				return inst._zod.parse(checkResult, ctx);
 			};
 			inst._zod.run = (payload, ctx) => {
@@ -1443,11 +1426,13 @@
 					});
 					return handleCanaryResult(canary, payload, ctx);
 				}
+				;
 				const result = inst._zod.parse(payload, ctx);
 				if (result instanceof Promise) {
 					if (ctx.async === false) throw new $ZodAsyncError();
 					return result.then((result) => runChecks(result, checks, ctx));
 				}
+				;
 				return runChecks(result, checks, ctx);
 			};
 		}
@@ -1478,6 +1463,7 @@
 					}, ctx);
 					if (!(r instanceof Promise)) return toStandardResult(r, ctx);
 				} catch (_) {}
+				;
 				return validateAsync(inst, value);
 			},
 			vendor: "zod",
@@ -1491,6 +1477,7 @@
 			if (def.coerce) try {
 				payload.value = String(payload.value);
 			} catch (_) {}
+			;
 			if (typeof payload.value === "string") return payload;
 			payload.issues.push({
 				expected: "string",
@@ -1530,6 +1517,7 @@
 			if (optin !== void 0 && isOptionalOut && !isPresent) return;
 			final.issues.push(...prefixIssues(key, result.issues));
 		}
+		;
 		if (!isPresent && optin === void 0) {
 			if (!result.issues.length) final.issues.push({
 				code: "invalid_type",
@@ -1539,6 +1527,7 @@
 			});
 			return;
 		}
+		;
 		if (result.value === void 0) {
 			if (isPresent || optin === "defaulted" && !isOptionalOut) final.value[key] = void 0;
 		} else final.value[key] = result.value;
@@ -1573,15 +1562,18 @@
 				if (aborted(payload, seen)) break;
 				seen = payload.issues.length;
 			}
+			;
 			if (keySet.has(key)) continue;
 			if (key === "__proto__") {
 				if (t === "never") unrecognized.push(key);
 				continue;
 			}
+			;
 			if (t === "never") {
 				unrecognized.push(key);
 				continue;
 			}
+			;
 			const r = _catchall.run({
 				value: input[key],
 				issues: []
@@ -1589,6 +1581,7 @@
 			if (r instanceof Promise) proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
 			else handlePropertyResult(r, payload, key, input, optin, optout);
 		}
+		;
 		if (unrecognized.length) payload.issues.push({
 			code: "unrecognized_keys",
 			keys: unrecognized,
@@ -1615,6 +1608,7 @@
 			get.raw = sh;
 			Object.defineProperty(def, "shape", { get });
 		}
+		;
 		const _normalized = cached(() => normalizeDef(def));
 		defineLazyInternal(inst, "propValues", (zod) => {
 			const shape = zod.def.shape;
@@ -1627,6 +1621,7 @@
 					if (field.optin !== void 0) propValues[key].add(void 0);
 				}
 			}
+			;
 			return propValues;
 		});
 		const isObject$2 = isObject;
@@ -1646,6 +1641,7 @@
 				});
 				return payload;
 			}
+			;
 			payload.value = memo ? memo.alloc(inst, payload, {}, ctx) : {};
 			const proms = [];
 			const shape = value.shape;
@@ -1656,6 +1652,7 @@
 					if (aborted(payload, seen)) break;
 					seen = payload.issues.length;
 				}
+				;
 				if (key === "__proto__") continue;
 				const el = shape[key];
 				const optin = el._zod.optin;
@@ -1667,6 +1664,7 @@
 				if (r instanceof Promise) proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
 				else handlePropertyResult(r, payload, key, input, optin, optout);
 			}
+			;
 			if (!catchall) return proms.length ? Promise.all(proms).then(() => payload) : payload;
 			return handleCatchall(proms, input, payload, ctx, _normalized.value, inst, abortEarly === true);
 		};
@@ -1864,6 +1862,7 @@
 			if (error instanceof SyntaxError || error instanceof ZodError) throw new ParsingError("Malformed track info", { cause: error });
 			throw error;
 		}
+		;
 		const action = element.querySelector(".library-action:is(.mark-as-finished, .remove-from-library, .remove-from-archive)");
 		if (!(action instanceof HTMLElement)) throw new ParsingError("Library action element not found.");
 		try {
@@ -1897,6 +1896,7 @@
 			if (!(coverImage instanceof HTMLElement)) throw new ParsingError("imageUrl must be provided when cover image element does not found.");
 			imageUrl = coverImage.src;
 		}
+		;
 		return `${location.href.substring(0, location.href.indexOf("/library"))}/${isAudiobook(element) ? "audiobook" : "ebook"}/${imageUrl.substring(imageUrl.lastIndexOf("/") + 1, imageUrl.lastIndexOf("."))}`;
 	}
 	function getBooksFromDocument(document = window.document) {
@@ -1937,7 +1937,7 @@
 	var Queue = class extends EventTarget {
 		constructor(options = {}) {
 			super();
-			const { concurrency = Infinity, timeout = 0, autostart = false, results = null } = options;
+			const { concurrency = 1e400, timeout = 0, autostart = false, results = null } = options;
 			this.concurrency = concurrency;
 			this.timeout = timeout;
 			this.autostart = autostart;
@@ -2006,6 +2006,7 @@
 				if (this.pending === 0) this.done();
 				return;
 			}
+			;
 			const job = this.jobs.shift();
 			const session = this.session;
 			const timeout = job !== void 0 && has.call(job, "timeout") ? job.timeout : this.timeout;
@@ -2021,6 +2022,7 @@
 						this.timers = this.timers.filter((tID) => tID !== timeoutId);
 						clearTimeout(timeoutId);
 					}
+					;
 					if (error) this.dispatchEvent(new QueueEvent("error", {
 						error,
 						job
@@ -2032,6 +2034,7 @@
 							job
 						}));
 					}
+					;
 					if (this.session === session) {
 						if (this.pending === 0 && this.jobs.length === 0) this.done();
 						else if (this.running) this._start();
@@ -2049,10 +2052,12 @@
 				}, timeout);
 				this.timers.push(timeoutId);
 			}
+			;
 			if (this.results != null) {
 				resultIndex = this.results.length;
 				this.results[resultIndex] = null;
 			}
+			;
 			this.pending++;
 			this.dispatchEvent(new QueueEvent("start", { job }));
 			job.promise = job(next);
@@ -2157,6 +2162,7 @@
 			closingModals = modals.filter((modal) => modal.id === id);
 			modals = modals.filter((modal) => modal.id !== id);
 		}
+		;
 		closingModals.forEach((modal) => modal.onClose?.());
 		emit$2();
 	}
@@ -2169,7 +2175,6 @@
 		failed: "_failed_kltd7_9"
 	};
 	var f = 0;
-	Array.isArray;
 	function u(e, t, n, o, i, u) {
 		t || (t = {});
 		var a, c, p = t;
@@ -2199,7 +2204,7 @@
 		const { book } = props;
 		const { type, message, error } = useBookStatuses().get(book.id) ?? { type: "pending" };
 		if (type !== "failed") return u("span", {
-			class: (0, clsx.clsx)(item_status_module_default[type]),
+			class: (0, clsx1.clsx)(item_status_module_default[type]),
 			children: LL.status[type]()
 		});
 		function openMessageModal() {
@@ -2212,7 +2217,7 @@
 			});
 		}
 		return u("a", {
-			class: (0, clsx.clsx)(item_status_module_default[type]),
+			class: (0, clsx1.clsx)(item_status_module_default[type]),
 			onClick: openMessageModal,
 			children: LL.status[type]()
 		});
@@ -2227,6 +2232,7 @@
 			container.classList.remove("buy-now");
 			container.replaceChildren();
 		}
+		;
 		(0, preact.render)(u(ItemStatus, { book }), container);
 	}
 	var NEXT_PUSH_PATTERN = /self\.__next_f\.push\(\s*\[\s*1\s*,\s*("(?:\\.|[^"\\])*")\s*\]\s*\)/g;
@@ -2237,12 +2243,13 @@
 	async function fetchProductFromUrl(url, signal) {
 		const response = await fetch(url, {
 			signal,
-			credentials: "omit"
+			credentials: "same-origin"
 		});
 		if (!response.ok) {
 			if (response.status === 404) throw new UnlistedError();
 			throw new NetworkError(response.statusText);
 		}
+		;
 		const html = await response.text();
 		return getProductFromDocument(new DOMParser().parseFromString(html, "text/html"));
 	}
@@ -2258,6 +2265,7 @@
 			if (error instanceof SyntaxError || error instanceof ZodError) throw new ParsingError("Malformed Kobo Gizmo config", { cause: error });
 			throw error;
 		}
+		;
 		const chunks = [];
 		for (const script of document.scripts) for (const match of script.textContent.matchAll(NEXT_PUSH_PATTERN)) chunks.push(JSON.parse(match[1]));
 		for (const row of chunks.join("").split("\n")) {
@@ -2277,6 +2285,7 @@
 				if (error instanceof ZodError) throw new ParsingError("Malformed item details received from hydrated data", { cause: error });
 			}
 		}
+		;
 		throw new ParsingError("Product details not found.");
 	}
 	function findItemDetails(value) {
@@ -2286,10 +2295,12 @@
 			if (!itemDetails || typeof itemDetails !== "object") return null;
 			return itemDetails;
 		}
+		;
 		for (const child of Object.values(value)) {
 			const result = findItemDetails(child);
 			if (result) return result;
 		}
+		;
 		return null;
 	}
 	var CACHED_STATUSES = new Set([
@@ -2305,11 +2316,13 @@
 			incrementCheckedBooks();
 			return;
 		}
+		;
 		if (book.isPreOrder || book.isPreview) {
 			setBookStatusById(book.id, { type: book.isPreOrder ? "preOrder" : "preview" });
 			incrementCheckedBooks();
 			return;
 		}
+		;
 		setBookStatusById(book.id, { type: "checking" });
 		try {
 			if ((await fetchProductFromUrl(book.storeUrl, signal)).productId === book.productId) setBookStatusById(book.id, { type: "latest" });
@@ -2373,7 +2386,7 @@
 		const progress = isIndeterminate ? 0 : clamp(value, 0, max);
 		return u("div", {
 			...others,
-			class: (0, clsx.default)(progress_module_default.progress, isIndeterminate && progress_module_default.indeterminate, classNames),
+			class: (0, clsx1.default)(progress_module_default.progress, isIndeterminate && progress_module_default.indeterminate, classNames),
 			role: "progressbar",
 			"aria-valuenow": isIndeterminate ? void 0 : progress,
 			"aria-valuemin": 0,
@@ -2400,10 +2413,10 @@
 			onload: () => URL.revokeObjectURL(reportUrl),
 			onerror: async ({ error, details }) => {
 				const tab = await _GM.openInTab(reportUrl, { active: true });
-				tab.onclose = () => URL.revokeObjectURL(reportUrl);
+				if (tab) tab.onclose = () => URL.revokeObjectURL(reportUrl);
 				const id = openModal({
 					title: LL.modals.titles.error(),
-					content: u(preact.Fragment, { children: [u("p", { children: [LL.error.download[error](), details && LL.modals.contents.downloadErrorDetails(details)] }), u("p", { children: LL.modals.contents.reportOpenedInTab() })] }),
+					content: u((0, preact.Fragment), { children: [u("p", { children: [LL.error.download[error](), details && LL.modals.contents.downloadErrorDetails(details)] }), u("p", { children: LL.modals.contents.reportOpenedInTab() })] }),
 					actions: u("button", {
 						onClick: () => closeModal(id),
 						children: LL.modals.actions.gotIt()
@@ -2433,7 +2446,7 @@
 				REPORT_ORDER.map((status) => {
 					const books = results.get(status);
 					if (!books || books.length === 0) return null;
-					return u(preact.Fragment, { children: [u("h2", { children: LL.report.sections[status](books.length) }), u("ul", { children: books.map((book) => u("li", { children: book.title })) })] });
+					return u((0, preact.Fragment), { children: [u("h2", { children: LL.report.sections[status](books.length) }), u("ul", { children: books.map((book) => u("li", { children: book.title })) })] });
 				})
 			] })]
 		});
@@ -2530,7 +2543,7 @@
 		const checkHeaderId = (0, preact_hooks.useId)();
 		const { isFetched, totalPages, fetchedPages } = useFetchStates();
 		const { totalBooks, checkedBooks } = useCheckStates();
-		return u(preact.Fragment, { children: [u("section", {
+		return u((0, preact.Fragment), { children: [u("section", {
 			class: check_actions_module_default.step,
 			children: [
 				u("h3", {
@@ -2583,7 +2596,7 @@
 			const id = openModal({
 				title: LL.modals.titles.checkCompleted(),
 				dismissible: false,
-				content: u(preact.Fragment, { children: [u("p", {
+				content: u((0, preact.Fragment), { children: [u("p", {
 					class: check_actions_module_default.message,
 					children: scope === "page" ? LL.modals.contents.finishCheckingPage(totalChecked) : LL.modals.contents.finishCheckingLibrary(totalChecked)
 				}), SUMMARY_ORDER.map((status) => {
@@ -2594,7 +2607,7 @@
 						children: [u("summary", { children: LL.modals.contents.statusSummaries[status](books.length) }), u("ul", { children: books.map((book) => u("li", { children: book.title })) })]
 					});
 				})] }),
-				actions: u(preact.Fragment, { children: [u("button", {
+				actions: u((0, preact.Fragment), { children: [u("button", {
 					class: "primary",
 					onClick: () => exportReport({
 						results,
@@ -2650,7 +2663,7 @@
 				const id = openModal({
 					title: LL.modals.titles.warning(),
 					content: u("p", { children: LL.modals.contents.confirmCheckLibrary() }),
-					actions: u(preact.Fragment, { children: [u("button", {
+					actions: u((0, preact.Fragment), { children: [u("button", {
 						class: "primary",
 						onClick: onConfirm,
 						children: LL.modals.actions.startChecking()
@@ -2672,7 +2685,7 @@
 					title: LL.modals.titles.warning(),
 					dismissible: false,
 					content: u("p", { children: LL.modals.contents.confirmReloadLibrary() }),
-					actions: u(preact.Fragment, { children: [u("button", {
+					actions: u((0, preact.Fragment), { children: [u("button", {
 						class: "primary",
 						onClick: () => closeModal(id),
 						children: LL.modals.actions.reloadLibrary()
@@ -2740,7 +2753,7 @@
 		return u("li", {
 			class: "library-actions-list-item",
 			children: u("button", {
-				class: (0, clsx.default)("library-action", library_action_module_default.action),
+				class: (0, clsx1.default)("library-action", library_action_module_default.action),
 				disabled: isChecking,
 				onClick: () => checkSingleBook(book),
 				children: LL.libraryActions.checkUpdate()
@@ -2756,6 +2769,7 @@
 				console.warn("Unable to find action lists for %o", element);
 				continue;
 			}
+			;
 			for (const list of lists) {
 				const container = document.createElement("div");
 				list.append(container);
@@ -2815,14 +2829,14 @@
 	function ModalHost() {
 		const modals = useModals();
 		if (modals.length === 0) return null;
-		return $(u(preact.Fragment, { children: modals.map((modal, i) => u(Dialog, {
+		return $(u((0, preact.Fragment), { children: modals.map((modal, i) => u(Dialog, {
 			modal,
 			index: i,
 			closeModal
 		}, modal.id)) }), setupOverlayContainer());
 	}
 	function Root() {
-		return u(preact.Fragment, { children: u(ModalHost, {}) });
+		return u((0, preact.Fragment), { children: u(ModalHost, {}) });
 	}
 	var rootContainer = null;
 	function setupRootContainer() {
@@ -2850,4 +2864,18 @@
 	(0, preact.render)(u(Root, {}), setupRootContainer());
 	setupIslands();
 	startObserver();
-})(preact, typesafeI18n, preactHooks, clsx, preactRenderToString);
+})((() => {
+	"use strict";
+	return {
+		css: async (value) => void (value && (typeof GM_addStyle === "function" ? GM_addStyle(value) : (document.head || document.documentElement).appendChild(document.createElement("style")).append(value))),
+		esm: (value) => {
+			if (value != null && "default" in Object(value)) return value;
+			const ns = { default: value };
+			for (const key of Reflect.ownKeys(Object(value))) if (Object.prototype.propertyIsEnumerable.call(value, key)) Object.defineProperty(ns, key, {
+				enumerable: true,
+				get: () => value[key]
+			});
+			return ns;
+		}
+	};
+})(), preact, typesafeI18n, preactHooks, clsx, preactRenderToString);
