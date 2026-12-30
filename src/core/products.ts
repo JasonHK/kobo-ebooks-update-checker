@@ -30,7 +30,7 @@ export type Product = GizmoConfigOrItemDetails;
  */
 export async function fetchProductFromUrl(url: string, signal?: AbortSignal): Promise<Product>
 {
-    const response = await fetch(url, { signal, credentials: "omit" });
+    const response = await fetch(url, { signal, credentials: "same-origin" });
     if (!response.ok)
     {
         if (response.status === 404)
